@@ -55,12 +55,6 @@ function paint(target,width,height) {
   ctx.beginPath();ctx.moveTo(0,height*.364);
   ctx.bezierCurveTo(width*.32,height*.397,width*.73,height*.513,width,height*.663);
   ctx.lineTo(width,height);ctx.lineTo(0,height);ctx.closePath();ctx.fill();
-  // Fine paper grain keeps the flat colors close to the supplied references.
-  const grain=document.createElement('canvas');grain.width=160;grain.height=160;
-  const gx=grain.getContext('2d'),data=gx.createImageData(160,160);
-  let seed=42;
-  for(let i=0;i<data.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const v=seed>>>24;data.data[i]=data.data[i+1]=data.data[i+2]=v;data.data[i+3]=9;}
-  gx.putImageData(data,0,0);ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,width,height);
 }
 function render(){
   document.getElementById('topHex').textContent=topInput.value.toUpperCase();
