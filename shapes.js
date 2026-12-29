@@ -51,10 +51,10 @@ const BACKGROUNDS = {
     for(let i=1;i<=5;i++){c.lineTo(w*i/5,h*(.31+(i-1)*.1));c.lineTo(w*i/5,h*(.31+i*.1));}
     c.lineTo(w,h);c.lineTo(0,h);c.closePath();c.fill();
   }},
-  window: {name:'Prozor',draw(c,w,h,d){
+  window: {name:'Prozor',draw(c,w,h,d,background){
     const bw=d*.66,bh=Math.min(h*.43,d*.98),x=(w-bw)/2,y=h*.3,t=d*.025;
     c.beginPath();c.roundRect(x,y,bw,bh,[bw/2,bw/2,0,0]);c.fill();
-    c.save();c.fillStyle=topInput.value;
+    c.save();c.fillStyle=background;
     c.beginPath();c.roundRect(x+t,y+t,bw-2*t,bh-2*t,[(bw-2*t)/2,(bw-2*t)/2,0,0]);c.fill();c.restore();
     c.fillRect(w/2-t/2,y+t,t,bh-t);c.fillRect(x,y+bh*.56,bw,t);
   }},
@@ -73,22 +73,22 @@ const BACKGROUNDS = {
     c.beginPath();c.arc(0,0,d*.14,0,Math.PI*2);c.fill();
     c.beginPath();c.arc(d*.4,-d*.08,d*.045,0,Math.PI*2);c.fill();c.restore();
   }},
-  leaf: {name:'List',draw(c,w,h,d){
+  leaf: {name:'List',draw(c,w,h,d,background){
     c.save();c.translate(w*.5,h*.48);c.rotate(Math.PI*.2);
     c.beginPath();c.moveTo(0,-d*.46);
     c.bezierCurveTo(d*.45,-d*.12,d*.39,d*.21,0,d*.46);
     c.bezierCurveTo(-d*.39,d*.21,-d*.45,-d*.12,0,-d*.46);c.fill();
-    c.strokeStyle=topInput.value;c.lineWidth=d*.012;c.beginPath();c.moveTo(0,d*.4);c.lineTo(0,-d*.33);c.stroke();c.restore();
+    c.strokeStyle=background;c.lineWidth=d*.012;c.beginPath();c.moveTo(0,d*.4);c.lineTo(0,-d*.33);c.stroke();c.restore();
   }},
   balance: {name:'Ravnoteža',draw(c,w,h,d){
     c.beginPath();c.ellipse(w*.5,h*.65,d*.35,d*.13,-.07,0,Math.PI*2);c.fill();
     c.beginPath();c.ellipse(w*.53,h*.65-d*.23,d*.23,d*.1,.15,0,Math.PI*2);c.fill();
     c.beginPath();c.arc(w*.48,h*.65-d*.445,d*.115,0,Math.PI*2);c.fill();
   }},
-  eclipse: {name:'Pomračenje',draw(c,w,h,d){
+  eclipse: {name:'Pomračenje',draw(c,w,h,d,background){
     const r=d*.35,x=w*.5,y=h*.46;
     c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
-    c.save();c.fillStyle=topInput.value;
+    c.save();c.fillStyle=background;
     c.beginPath();c.arc(x+r*.48,y-r*.23,r*.86,0,Math.PI*2);c.fill();c.restore();
   }},
   mosaic: {name:'Mozaik',draw(c,w,h,d){
