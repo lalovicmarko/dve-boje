@@ -1,4 +1,5 @@
 const canvas = document.getElementById('wallpaper');
+const WALLPAPER_SIZE = {width:1440,height:3120};
 const topInput = document.getElementById('top');
 const bottomInput = document.getElementById('bottom');
 const linkButton = document.getElementById('link');
@@ -68,7 +69,10 @@ function render(){
   document.getElementById('bottomHex').textContent=bottomInput.value.toUpperCase();
   topInput.style.setProperty('--swatch',topInput.value);
   bottomInput.style.setProperty('--swatch',bottomInput.value);
-  paint(canvas,Math.round(innerWidth*devicePixelRatio),Math.round(innerHeight*devicePixelRatio));
+  const previewWidth=Math.round(Math.min(innerWidth,innerHeight*WALLPAPER_SIZE.width/WALLPAPER_SIZE.height)*devicePixelRatio);
+  const previewHeight=Math.round(previewWidth*WALLPAPER_SIZE.height/WALLPAPER_SIZE.width);
+  document.body.style.backgroundColor=topInput.value;
+  paint(canvas,previewWidth,previewHeight);
 }
 function persist(){
   palettes[style]={top:topInput.value,bottom:bottomInput.value,linked,pairMode};
@@ -128,8 +132,8 @@ document.getElementById('show').addEventListener('click',()=>setClean(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.open)setClean(false);});
 document.getElementById('download').addEventListener('click',()=>{
   if(style==='drawing'&&!drawing.naturalWidth)return;
-  const output=document.createElement('canvas');paint(output,1440,style==='drawing'?Math.round(1440*1280/591):2560);
-  output.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`dve-boje-${style}-${topInput.value.slice(1)}-${bottomInput.value.slice(1)}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');
+  const output=document.createElement('canvas');paint(output,WALLPAPER_SIZE.width,WALLPAPER_SIZE.height);
+  output.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`dve-boje-s25-ultra-${style}-${topInput.value.slice(1)}-${bottomInput.value.slice(1)}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');
 });
 try{
   const saved=JSON.parse(localStorage.getItem('dve-boje'));
