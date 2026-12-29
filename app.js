@@ -85,14 +85,34 @@ function updateMode(){
   linkButton.title=linked?'Razdvoji boje za nezavisan izbor':pairMode==='complementary'?'Poveži komplementarne boje':'Poveži tamnu i svetlu nijansu';
   document.getElementById('colorMode').value=linked?pairMode:'independent';
 }
-function selectStyle(next){
+function selectStyle(next,keepColors=false){
   if(!Object.hasOwn(BACKGROUNDS,next))return;
   palettes[style]={top:topInput.value,bottom:bottomInput.value,linked,pairMode};
-  if(!Object.hasOwn(palettes,next))palettes[next]={...palettes[style]};
+  if(keepColors||!Object.hasOwn(palettes,next))palettes[next]={...palettes[style]};
   style=next;topInput.value=palettes[style].top;bottomInput.value=palettes[style].bottom;linked=palettes[style].linked;pairMode=palettes[style].pairMode;
   updateMode();render();persist();
 }
 backgroundSelect.addEventListener('change',event=>selectStyle(event.target.value));
+document.getElementById('randomShape').addEventListener('click',()=>{
+  const choices=Object.keys(BACKGROUNDS).filter(key=>key!==style);
+  selectStyle(choices[Math.floor(Math.random()*choices.length)],true);
+});
+document.getElementById('randomColors').addEventListener('click',()=>{
+  const hue=Math.random()*360,saturation=.4+Math.random()*.45;
+  const topLight=linked&&pairMode==='tonal'?.06+Math.random()*.16:
+    linked&&pairMode==='tonal-light'?.65+Math.random()*.22:.22+Math.random()*.48;
+  const previous=topInput.value;
+  topInput.value=hslToHex(hue,saturation,topLight);
+  if(topInput.value===previous)topInput.value=hslToHex((hue+45)%360,saturation,topLight);
+  if(linked){
+    if(pairMode==='complementary')bottomInput.value=hslToHex((hue+180)%360,saturation,topLight>.5?.3:.7);
+    syncColors(topInput);
+  }else{
+    const bottomLight=topLight>.5?.12+Math.random()*.18:.65+Math.random()*.22;
+    bottomInput.value=hslToHex(Math.random()*360,.35+Math.random()*.5,bottomLight);
+  }
+  render();persist();
+});
 topInput.addEventListener('click',()=>openPicker(topInput));
 bottomInput.addEventListener('click',()=>openPicker(bottomInput));
 linkButton.addEventListener('click',()=>{linked=!linked;syncColors(topInput);updateMode();render();persist();});
