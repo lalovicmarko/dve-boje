@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#002d30">
+  <title>Dve boje</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="wallpaper" aria-label="Pozadina sa dve boje i zakrivljenim prelazom"></canvas>
+  <header><span class="brand">dve boje<span class="dot">.</span></span><button id="hide" class="quiet" aria-label="Sakrij kontrole" title="Sakrij kontrole">Sakrij <span>↗</span></button></header>
+  <main>
+    <section class="controls" aria-label="Podešavanja boja">
+      <div class="styles" role="group" aria-label="Izaberi pozadinu"><button id="curveStyle" aria-pressed="true">Krivina</button><button id="drawingStyle" aria-pressed="false">Crtež</button></div>
+      <div class="colors">
+        <label class="color-control"><input type="color" id="top" value="#002d30" aria-label="Gornja boja"><span><span id="topLabel" class="caption">Gornja</span><span id="topHex" class="hex">#002D30</span></span></label>
+        <button id="link" class="link" aria-pressed="true" title="Komplementarno povezane boje" aria-label="Razdvoji boje"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button>
+        <label class="color-control"><input type="color" id="bottom" value="#327e81" aria-label="Donja boja"><span><span id="bottomLabel" class="caption">Donja</span><span id="bottomHex" class="hex">#327E81</span></span></label>
+      </div>
+      <div class="divider"></div>
+      <div class="actions"><span id="mode">Povezane boje</span><button id="download" class="download" title="Preuzmi pozadinu kao PNG">Preuzmi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg></button></div>
+    </section>
+  </main>
+  <button id="show" class="show" hidden aria-label="Prikaži kontrole">Boje <span>↙</span></button>
+  <script src="app.js"></script>
+</body>
+</html>

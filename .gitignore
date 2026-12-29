@@ -1,0 +1,6 @@
+.codex-attachments/
+.vercel/
+node_modules/
+.env
+.env.*
+tools/
