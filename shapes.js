@@ -84,5 +84,24 @@ const BACKGROUNDS = {
     c.beginPath();c.ellipse(w*.5,h*.65,d*.35,d*.13,-.07,0,Math.PI*2);c.fill();
     c.beginPath();c.ellipse(w*.53,h*.65-d*.23,d*.23,d*.1,.15,0,Math.PI*2);c.fill();
     c.beginPath();c.arc(w*.48,h*.65-d*.445,d*.115,0,Math.PI*2);c.fill();
+  }},
+  eclipse: {name:'Pomračenje',draw(c,w,h,d){
+    const r=d*.35,x=w*.5,y=h*.46;
+    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+    c.save();c.fillStyle=topInput.value;
+    c.beginPath();c.arc(x+r*.48,y-r*.23,r*.86,0,Math.PI*2);c.fill();c.restore();
+  }},
+  mosaic: {name:'Mozaik',draw(c,w,h,d){
+    const side=d*.26,gap=d*.025,x=w*.5-side-gap/2,y=h*.44-side-gap/2;
+    c.fillRect(x,y,side,side);c.fillRect(x+side+gap,y+side+gap,side,side);
+    c.strokeStyle=c.fillStyle;c.lineWidth=d*.008;
+    c.strokeRect(x+side+gap,y,side,side);c.strokeRect(x,y+side+gap,side,side);
+  }},
+  fan: {name:'Lepeza',draw(c,w,h,d){
+    const x=w*.5,y=h*.58,r=d*.43,count=7,gap=.045;
+    for(let i=0;i<count;i++){
+      const start=Math.PI+i*Math.PI/count+gap/2,end=Math.PI+(i+1)*Math.PI/count-gap/2;
+      c.beginPath();c.moveTo(x,y);c.arc(x,y,r,start,end);c.closePath();c.fill();
+    }
   }}
 };
