@@ -95,7 +95,7 @@ function selectStyle(next,keepColors=false){
   style=next;topInput.value=palettes[style].top;bottomInput.value=palettes[style].bottom;linked=palettes[style].linked;pairMode=palettes[style].pairMode;
   updateMode();render();persist();
 }
-backgroundSelect.addEventListener('change',event=>selectStyle(event.target.value));
+backgroundSelect.addEventListener('change',event=>selectStyle(event.target.value,true));
 document.getElementById('randomShape').addEventListener('click',()=>{
   const choices=Object.keys(BACKGROUNDS).filter(key=>key!==style);
   selectStyle(choices[Math.floor(Math.random()*choices.length)],true);
