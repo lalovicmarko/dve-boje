@@ -14,15 +14,23 @@
     <section class="controls" aria-label="Podešavanja boja">
       <div class="styles" role="group" aria-label="Izaberi pozadinu"><button id="curveStyle" aria-pressed="true">Krivina</button><button id="drawingStyle" aria-pressed="false">Crtež</button></div>
       <div class="colors">
-        <label class="color-control"><input type="color" id="top" value="#002d30" aria-label="Gornja boja"><span><span id="topLabel" class="caption">Gornja</span><span id="topHex" class="hex">#002D30</span></span></label>
+        <button class="color-control" id="top" value="#002d30" aria-label="Gornja boja" aria-haspopup="dialog"><span class="swatch" aria-hidden="true"></span><span><span id="topLabel" class="caption">Gornja</span><span id="topHex" class="hex">#002D30</span></span></button>
         <button id="link" class="link" aria-pressed="true" title="Komplementarno povezane boje" aria-label="Razdvoji boje"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button>
-        <label class="color-control"><input type="color" id="bottom" value="#327e81" aria-label="Donja boja"><span><span id="bottomLabel" class="caption">Donja</span><span id="bottomHex" class="hex">#327E81</span></span></label>
+        <button class="color-control" id="bottom" value="#327e81" aria-label="Donja boja" aria-haspopup="dialog"><span class="swatch" aria-hidden="true"></span><span><span id="bottomLabel" class="caption">Donja</span><span id="bottomHex" class="hex">#327E81</span></span></button>
       </div>
       <div class="divider"></div>
       <div class="actions"><span id="mode">Povezane boje</span><button id="download" class="download" title="Preuzmi pozadinu kao PNG">Preuzmi <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg></button></div>
     </section>
   </main>
   <button id="show" class="show" hidden aria-label="Prikaži kontrole">Boje <span>↙</span></button>
+  <dialog id="picker" aria-labelledby="pickerTitle">
+    <div class="picker-heading"><h2 id="pickerTitle">Gornja</h2><button id="pickerClose" aria-label="Zatvori bez čuvanja">×</button></div>
+    <div id="saturation" class="saturation" role="group" aria-label="Zasićenost i svetlina"><span id="colorCursor" class="color-cursor"></span></div>
+    <label class="picker-slider"><span>Nijansa</span><input id="hue" class="hue" type="range" min="0" max="360" value="0" aria-label="Nijansa"></label>
+    <div class="picker-fine"><label>Zasićenost<input id="sat" type="range" min="0" max="100" value="100"></label><label>Svetlina<input id="brightness" type="range" min="0" max="100" value="100"></label></div>
+    <label class="hex-field"><span id="previewSwatch" aria-hidden="true"></span><span class="sr-only">HEX boja</span><input id="pickerHex" type="text" value="#002D30" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="HEX boja"></label>
+    <div class="picker-actions"><button id="pickerCancel">Cancel</button><button id="pickerSave" class="save">Save</button></div>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
