@@ -31,9 +31,9 @@ function syncColors(source){
   const target=source===topInput?bottomInput:topInput;
   if(pairMode==='complementary'){complement(source,target);return;}
   const [h,s,l]=rgbToHsl(source.value);
-  // Match the references: a dark upper color and a softer, lighter lower color.
-  const lightness=source===topInput?Math.min(.96,Math.max(.30,l+.30)):Math.max(.02,Math.min(.24,l*.24));
-  const saturation=source===topInput?s*.55:Math.min(1,s/.55);
+  const targetIsLighter=pairMode==='tonal-light'?target===topInput:target===bottomInput;
+  const lightness=targetIsLighter?Math.min(.96,Math.max(.30,l+.30)):Math.max(.02,Math.min(.24,l*.24));
+  const saturation=targetIsLighter?s*.55:Math.min(1,s/.55);
   target.value=hslToHex(h,saturation,lightness);
 }
 function paint(target,width,height) {
@@ -76,7 +76,7 @@ function updateMode(){
   canvas.setAttribute('aria-label',style==='curve'?'Pozadina sa dve boje i zakrivljenim prelazom':'Pozadina sa organskim crtežom');
   linkButton.setAttribute('aria-pressed',String(linked));
   linkButton.setAttribute('aria-label',linked?'Razdvoji boje':'Poveži boje');
-  linkButton.title=linked?'Razdvoji boje za nezavisan izbor':pairMode==='tonal'?'Poveži tamnu i svetlu nijansu':'Poveži komplementarne boje';
+  linkButton.title=linked?'Razdvoji boje za nezavisan izbor':pairMode==='complementary'?'Poveži komplementarne boje':'Poveži tamnu i svetlu nijansu';
   document.getElementById('colorMode').value=linked?pairMode:'independent';
 }
 function selectStyle(next){
@@ -108,11 +108,11 @@ try{
   const validPalette=p=>p&&/^#[0-9a-f]{6}$/i.test(p.top)&&/^#[0-9a-f]{6}$/i.test(p.bottom);
   if(validPalette(saved)){
     topInput.value=saved.top;bottomInput.value=saved.bottom;linked=saved.linked!==false;
-    pairMode=saved.pairMode==='tonal'?'tonal':'complementary';
+    pairMode=['tonal','tonal-light'].includes(saved.pairMode)?saved.pairMode:'complementary';
     style=saved.style==='drawing'?'drawing':'curve';
     for(const key of ['curve','drawing']){
       const p=saved.palettes?.[key];
-      if(validPalette(p))palettes[key]={top:p.top,bottom:p.bottom,linked:p.linked!==false,pairMode:p.pairMode==='tonal'?'tonal':'complementary'};
+      if(validPalette(p))palettes[key]={top:p.top,bottom:p.bottom,linked:p.linked!==false,pairMode:['tonal','tonal-light'].includes(p.pairMode)?p.pairMode:'complementary'};
     }
   }
 }catch{}
