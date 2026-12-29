@@ -2,6 +2,10 @@ const canvas = document.getElementById('wallpaper');
 const topInput = document.getElementById('top');
 const bottomInput = document.getElementById('bottom');
 const linkButton = document.getElementById('link');
+const backgroundSelect = document.getElementById('backgroundStyle');
+for(const [value,{name}] of Object.entries(BACKGROUNDS)){
+  const option=document.createElement('option');option.value=value;option.textContent=name;backgroundSelect.appendChild(option);
+}
 let linked = true;
 let pairMode = 'tonal';
 let style = 'curve';
@@ -52,6 +56,9 @@ function paint(target,width,height) {
     return;
   }
   ctx.fillStyle=bottomInput.value;
+  if(BACKGROUNDS[style].draw){
+    ctx.save();BACKGROUNDS[style].draw(ctx,width,height,Math.min(width,height));ctx.restore();return;
+  }
   ctx.beginPath();ctx.moveTo(0,height*.364);
   ctx.bezierCurveTo(width*.32,height*.397,width*.73,height*.513,width,height*.663);
   ctx.lineTo(width,height);ctx.lineTo(0,height);ctx.closePath();ctx.fill();
@@ -68,24 +75,24 @@ function persist(){
   try{localStorage.setItem('dve-boje',JSON.stringify({top:topInput.value,bottom:bottomInput.value,linked,pairMode,style,palettes}));}catch{}
 }
 function updateMode(){
-  document.getElementById('curveStyle').setAttribute('aria-pressed',String(style==='curve'));
-  document.getElementById('drawingStyle').setAttribute('aria-pressed',String(style==='drawing'));
-  const labels=style==='curve'?['Gornja','Donja']:['Podloga','Crtež'];
+  backgroundSelect.value=style;
+  const labels=style==='curve'?['Gornja','Donja']:style==='drawing'?['Podloga','Crtež']:['Podloga','Oblik'];
   document.getElementById('topLabel').textContent=labels[0];document.getElementById('bottomLabel').textContent=labels[1];
   topInput.setAttribute('aria-label',labels[0]);bottomInput.setAttribute('aria-label',labels[1]);
-  canvas.setAttribute('aria-label',style==='curve'?'Pozadina sa dve boje i zakrivljenim prelazom':'Pozadina sa organskim crtežom');
+  canvas.setAttribute('aria-label',`Pozadina: ${BACKGROUNDS[style].name}`);
   linkButton.setAttribute('aria-pressed',String(linked));
   linkButton.setAttribute('aria-label',linked?'Razdvoji boje':'Poveži boje');
   linkButton.title=linked?'Razdvoji boje za nezavisan izbor':pairMode==='complementary'?'Poveži komplementarne boje':'Poveži tamnu i svetlu nijansu';
   document.getElementById('colorMode').value=linked?pairMode:'independent';
 }
 function selectStyle(next){
+  if(!Object.hasOwn(BACKGROUNDS,next))return;
   palettes[style]={top:topInput.value,bottom:bottomInput.value,linked,pairMode};
+  if(!Object.hasOwn(palettes,next))palettes[next]={...palettes[style]};
   style=next;topInput.value=palettes[style].top;bottomInput.value=palettes[style].bottom;linked=palettes[style].linked;pairMode=palettes[style].pairMode;
   updateMode();render();persist();
 }
-document.getElementById('curveStyle').addEventListener('click',()=>selectStyle('curve'));
-document.getElementById('drawingStyle').addEventListener('click',()=>selectStyle('drawing'));
+backgroundSelect.addEventListener('change',event=>selectStyle(event.target.value));
 topInput.addEventListener('click',()=>openPicker(topInput));
 bottomInput.addEventListener('click',()=>openPicker(bottomInput));
 linkButton.addEventListener('click',()=>{linked=!linked;syncColors(topInput);updateMode();render();persist();});
@@ -101,7 +108,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.open)setCle
 document.getElementById('download').addEventListener('click',()=>{
   if(style==='drawing'&&!drawing.naturalWidth)return;
   const output=document.createElement('canvas');paint(output,1440,style==='drawing'?Math.round(1440*1280/591):2560);
-  output.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`dve-boje-${topInput.value.slice(1)}-${bottomInput.value.slice(1)}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');
+  output.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`dve-boje-${style}-${topInput.value.slice(1)}-${bottomInput.value.slice(1)}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');
 });
 try{
   const saved=JSON.parse(localStorage.getItem('dve-boje'));
@@ -109,8 +116,8 @@ try{
   if(validPalette(saved)){
     topInput.value=saved.top;bottomInput.value=saved.bottom;linked=saved.linked!==false;
     pairMode=['tonal','tonal-light'].includes(saved.pairMode)?saved.pairMode:'complementary';
-    style=saved.style==='drawing'?'drawing':'curve';
-    for(const key of ['curve','drawing']){
+    style=Object.hasOwn(BACKGROUNDS,saved.style)?saved.style:'curve';
+    for(const key of Object.keys(BACKGROUNDS)){
       const p=saved.palettes?.[key];
       if(validPalette(p))palettes[key]={top:p.top,bottom:p.bottom,linked:p.linked!==false,pairMode:['tonal','tonal-light'].includes(p.pairMode)?p.pairMode:'complementary'};
     }
