@@ -126,6 +126,7 @@ function selectStyle(next,keepColors=false){
   palettes[style]={top:topInput.value,bottom:bottomInput.value,linked,pairMode};
   if(keepColors||!Object.hasOwn(palettes,next))palettes[next]={...palettes[style]};
   style=next;topInput.value=palettes[style].top;bottomInput.value=palettes[style].bottom;linked=palettes[style].linked;pairMode=palettes[style].pairMode;
+  transform={scale:1,x:0,y:0};
   finishChange(before);
 }
 backgroundSelect.addEventListener('change',event=>selectStyle(event.target.value,true));
