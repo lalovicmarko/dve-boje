@@ -71,7 +71,6 @@ function render(){
   bottomInput.style.setProperty('--swatch',bottomInput.value);
   const previewWidth=Math.round(Math.min(innerWidth,innerHeight*WALLPAPER_SIZE.width/WALLPAPER_SIZE.height)*devicePixelRatio);
   const previewHeight=Math.round(previewWidth*WALLPAPER_SIZE.height/WALLPAPER_SIZE.width);
-  document.body.style.backgroundColor=topInput.value;
   paint(canvas,previewWidth,previewHeight);
 }
 function persist(){
