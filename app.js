@@ -96,6 +96,7 @@ backgroundSelect.addEventListener('change',event=>selectStyle(event.target.value
 document.getElementById('randomShape').addEventListener('click',()=>{
   const choices=Object.keys(BACKGROUNDS).filter(key=>key!==style);
   selectStyle(choices[Math.floor(Math.random()*choices.length)],true);
+  setClean(true);
 });
 document.getElementById('randomColors').addEventListener('click',()=>{
   const hue=Math.random()*360,saturation=.4+Math.random()*.45;
@@ -111,7 +112,7 @@ document.getElementById('randomColors').addEventListener('click',()=>{
     const bottomLight=topLight>.5?.12+Math.random()*.18:.65+Math.random()*.22;
     bottomInput.value=hslToHex(Math.random()*360,.35+Math.random()*.5,bottomLight);
   }
-  render();persist();
+  render();persist();setClean(true);
 });
 topInput.addEventListener('click',()=>openPicker(topInput));
 bottomInput.addEventListener('click',()=>openPicker(bottomInput));
