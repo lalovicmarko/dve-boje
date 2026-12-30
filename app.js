@@ -161,8 +161,8 @@ document.getElementById('colorMode').addEventListener('change',event=>{
   if(linked)pairMode=event.target.value;
   syncColors(topInput);finishChange(before);
 });
-function setClean(clean){document.body.classList.toggle('clean',clean);document.getElementById('show').hidden=!clean;}
-document.getElementById('hide').addEventListener('click',()=>setClean(true));
+function setClean(clean){document.body.classList.toggle('clean',clean);document.getElementById('show').hidden=!clean;const button=document.getElementById('hide');button.innerHTML=(clean?'Prikaži':'Sakrij')+' <span>↗</span>';button.setAttribute('aria-label',clean?'Prikaži kontrole':'Sakrij kontrole');button.title=clean?'Prikaži kontrole':'Sakrij kontrole';}
+document.getElementById('hide').addEventListener('click',()=>setClean(!document.body.classList.contains('clean')));
 document.getElementById('show').addEventListener('click',()=>setClean(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!picker.open){if(lockView)setLockPreview(false);else setClean(false);}});
 document.getElementById('download').addEventListener('click',()=>{
